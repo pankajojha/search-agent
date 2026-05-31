@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - OPENSEARCH_ENDPOINT=${OPENSEARCH_ENDPOINT:-}
+      - BEDROCK_MODEL_ID=${BEDROCK_MODEL_ID:-us.anthropic.claude-sonnet-4-6-20251101-v1:0}
+      - DYNAMODB_SESSIONS_TABLE=${DYNAMODB_SESSIONS_TABLE:-hal-search-sessions}
+      - DYNAMODB_GUESTS_TABLE=${DYNAMODB_GUESTS_TABLE:-hal-search-guests}
+      - DYNAMODB_LEADS_TABLE=${DYNAMODB_LEADS_TABLE:-hal-search-leads}
+      - KINESIS_BEHAVIORAL_STREAM=${KINESIS_BEHAVIORAL_STREAM:-hal-behavioral-events}
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - ~/.aws:/root/.aws:ro
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  # Pilot app for local development/testing (no AWS dependencies)
+  pilot:
+    build:
+      context: ./pilot
+      dockerfile: ../Dockerfile.pilot
+    ports:
+      - "8001:8001"
+    environment:
+      - ENABLE_EXTERNAL_INGEST=${ENABLE_EXTERNAL_INGEST:-false}
+      - ENABLE_CRAWL=${ENABLE_CRAWL:-false}

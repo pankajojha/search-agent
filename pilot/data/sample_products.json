@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cruise-alaska-7d-001",
+    "product_type": "cruise",
+    "title": "7-Day Alaska Inside Passage",
+    "description": "Roundtrip Seattle with Glacier Bay scenic cruising and wildlife viewing.",
+    "tags": ["alaska", "family", "glacier", "nature"],
+    "metadata": {
+      "duration_days": 7,
+      "home_port": "Seattle",
+      "price_from": 899
+    }
+  },
+  {
+    "id": "ship-rotterdam",
+    "product_type": "ship",
+    "title": "MS Rotterdam",
+    "description": "Modern Pinnacle-class ship with live music venues and premium dining.",
+    "tags": ["ship", "music", "dining", "premium"],
+    "metadata": {
+      "capacity": 2668
+    }
+  },
+  {
+    "id": "exc-juneau-whale-watch",
+    "product_type": "excursion",
+    "title": "Juneau Whale Watching Adventure",
+    "description": "Guided whale watch with expert naturalist and scenic coastline views.",
+    "tags": ["juneau", "wildlife", "adventure"],
+    "metadata": {
+      "duration_hours": 4
+    }
+  },
+  {
+    "id": "port-ketchikan",
+    "product_type": "port",
+    "title": "Ketchikan, Alaska",
+    "description": "Historic port known for salmon, rainforest trails, and native culture.",
+    "tags": ["port", "alaska", "culture"],
+    "metadata": {
+      "country": "USA"
+    }
+  }
+]
